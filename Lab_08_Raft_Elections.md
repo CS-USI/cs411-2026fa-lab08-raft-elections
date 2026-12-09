@@ -3,10 +3,10 @@
 
 **Instructor starter:** https://github.com/cwillpinto/cs411-lab08-raft-elections
 
-**Due:** Wednesday, October 21, 2026, 11:59 PM America/Chicago. The live Blackboard Ultra setting must be checked there.
+**Due:** Wednesday, October 21, 2026, 11:59 PM America/Chicago. The live Blackboard setting must be checked there.
 
 ### ⚡ The Mission
-It's 11:47 PM during quarter close. Your five-node payments ledger cluster just lost its leader node to a rack power failure, and two other nodes are dropping packets on a flaky switch. The audit log **cannot** fork into two competing "truths" — a single bad election could double-commit a transaction. You've been handed a bare-bones Raft simulation framework where every node's election timer fires at the exact same instant, which means the cluster is currently deadlocked in a permanent split-vote livelock. Fix the timing model, verify the cluster still elects exactly one leader per term even when you kill the sitting leader mid-run, and prove it holds together before the next close cycle.
+It's 11:47 PM during quarter close. Your five-node payments ledger cluster just lost its leader node to a rack power failure, and two other nodes are dropping packets on a flaky switch. The audit log **cannot** fork into two competing "truths" - a single bad election could double-commit a transaction. You've been handed a bare-bones Raft simulation framework where every node's election timer fires at the exact same instant, which means the cluster is currently deadlocked in a permanent split-vote livelock. Fix the timing model, verify the cluster still elects exactly one leader per term even when you kill the sitting leader mid-run, and prove it holds together before the next close cycle.
 
 ---
 
@@ -20,13 +20,13 @@ It's 11:47 PM during quarter close. Your five-node payments ledger cluster just 
 ---
 
 ### Part B: The Implementation (50 Points)
-**Instructions:** Clone the provided `raft-sim` starter (a runnable multi-goroutine Raft simulation, *not* a production consensus library — that's Project 2). As shipped, every node's `resetElectionTimer()` uses a hardcoded 150ms timeout, so all five nodes time out in lockstep and the cluster livelocks in permanent split votes. Your job is to fix the timing model and add controlled failure injection so the cluster provably self-heals.
+**Instructions:** Clone the provided `raft-sim` starter (a runnable multi-goroutine Raft simulation, *not* a production consensus library - that's Project 2). As shipped, every node's `resetElectionTimer()` uses a hardcoded 150ms timeout, so all five nodes time out in lockstep and the cluster livelocks in permanent split votes. Your job is to fix the timing model and add controlled failure injection so the cluster provably self-heals.
 
 **Requirements:**
 1. In `node.go`, replace the fixed 150ms election timeout with a randomized jitter drawn uniformly from `[150ms, 300ms)` per node, re-rolled every time the timer resets (on election timeout, on granting a vote, and on receiving a valid heartbeat).
 2. Implement the `RequestVote` RPC handler so each node casts at most one vote per term, rejects requests from stale terms, and enforces the log up-to-date check from Part A, Question 3.
 3. Implement the `-kill-leader` CLI flag: once a stable leader has emitted at least 3 consecutive heartbeats, the simulation must terminate that leader's goroutine (simulating a crash) and let the remaining 4 nodes re-elect.
-4. **Verification:** Run `go run -race . -nodes=5 -kill-leader=true`. The harness prints `ELECTION_STABLE term=<N> leader=<id>` twice — once for the initial election, once after the induced crash — followed by the **Success Token** `RAFT_LAB8_OK`. If you see it, your implementation is correct.
+4. **Verification:** Run `go run -race . -nodes=5 -kill-leader=true`. The tests print `ELECTION_STABLE term=<N> leader=<id>` twice - once for the initial election, once after the induced crash - followed by the **Success Token** `RAFT_LAB8_OK`. If you see it, your implementation is correct.
 
 ---
 

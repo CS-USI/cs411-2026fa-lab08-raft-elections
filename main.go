@@ -1,4 +1,4 @@
-// Lab 8: Raft Elections -- main.go.
+// Lab 8: Raft Elections - main.go.
 //
 // Run: go run -race . -nodes=5 -kill-leader=true
 package main

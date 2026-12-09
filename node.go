@@ -1,4 +1,4 @@
-// Lab 8: Raft Elections -- starter.
+// Lab 8: Raft Elections - starter.
 //
 // As shipped, resetElectionTimer() uses a hardcoded 150ms timeout for
 // every node, so all nodes time out in lockstep and the cluster
@@ -137,7 +137,7 @@ func (n *Node) RequestVote(candidateTerm, candidateID, candidateLastLogIndex, ca
 	// 4. Otherwise, reject (return false) without granting.
 	//
 	// Locking note: resetElectionTimer() takes n.mu itself, so you
-	// must n.mu.Unlock() before calling it -- calling it while you're
+	// must n.mu.Unlock() before calling it - calling it while you're
 	// still holding the lock will deadlock. Compute your grant/deny
 	// decision under the lock, unlock, then call resetElectionTimer()
 	// only if you're granting, then return.
@@ -145,7 +145,7 @@ func (n *Node) RequestVote(candidateTerm, candidateID, candidateLastLogIndex, ca
 }
 
 // ReceiveHeartbeat is called when a node hears from the current
-// leader -- it must suppress this node's own election timer.
+// leader - it must suppress this node's own election timer.
 func (n *Node) ReceiveHeartbeat(leaderTerm int) {
 	n.mu.Lock()
 	if leaderTerm >= n.currentTerm {
