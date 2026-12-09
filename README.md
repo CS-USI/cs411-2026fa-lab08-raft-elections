@@ -2,14 +2,14 @@
 
 Read [the assignment](Lab_08_Raft_Elections.md) before editing. The instructor-approved due time is **Wednesday, October 21, 2026, 11:59 PM America/Chicago**. Check the Blackboard Ultra assignment for its actual setting.
 
-Instructor starter: https://github.com/cwillpinto/cs411-lab08-raft-elections
+Instructor starter: https://github.com/CS-USI/cs411-2026fa-lab08-raft-elections
 
 ## Work in your own repository
 
 If GitHub offers **Use this template**, create a repository under your own GitHub account, then clone that repository to your computer. You may also create an empty repository under your account and use the direct-clone workflow:
 
 ```sh
-git clone https://github.com/cwillpinto/cs411-lab08-raft-elections.git
+git clone https://github.com/CS-USI/cs411-2026fa-lab08-raft-elections.git
 cd cs411-lab08-raft-elections
 git remote rename origin upstream
 git remote add origin <your-repository-url>
